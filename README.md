@@ -1,0 +1,90 @@
+# 🛒 Quick-Commerce War Room
+### Competitive intelligence on Blinkit vs Zepto vs Swiggy Instamart from customer reviews
+
+> **Business question:** *Which quick-commerce app is winning customer satisfaction, why are customers unhappy, and where is the gap a competitor could exploit?*
+
+<!-- After Phase 6, put the live dashboard link + a screenshot here -->
+**🔗 Live dashboard:** _coming soon_  |  **📄 Strategy memo:** _coming soon_
+
+---
+
+## 💡 Key insights
+_(Filled in after analysis. Lead with numbers, e.g. "Refund complaints make up X% of Zepto's negative reviews vs Y% for Blinkit.")_
+
+1. …
+2. …
+3. …
+
+---
+
+## 🎯 Problem
+India's quick-commerce apps all promise ~10-minute delivery and compete for the same urban customers. Thousands of Play Store reviews arrive every week, but star ratings alone don't explain *why* customers are unhappy.
+
+This project turns raw reviews into **aspect-level insight** (delivery, pricing, refunds, quality, support, app UX) and **business recommendations** for:
+- **Incumbents:** what to fix first
+- **Investors:** who is gaining or losing customer goodwill
+- **New entrants:** which unmet need to position around
+
+## 🏗️ Architecture
+```
+Google Play reviews ──► scraper (incremental, weekly via GitHub Actions)
+                              │
+                              ▼
+                 clean ─► DuckDB (SQL) ─► processed parquet + monthly KPIs
+                              │
+                              ▼
+          NLP: aspect-based sentiment + topic modeling     (Phase 3–4)
+                              │
+                              ▼
+        Streamlit dashboard  +  strategy memo               (Phase 6, 8)
+```
+
+## 📁 Structure
+```
+config/apps.yaml              apps tracked + scrape settings
+src/scrape_reviews.py         Play Store scraper (paginated, incremental, hashed usernames)
+src/clean_load.py             cleaning, Hinglish/Devanagari detection, DuckDB upsert, exports
+src/pipeline.py               scrape → clean → load in one command
+src/find_app_ids.py           look up Play Store package IDs
+src/make_sample.py            synthetic data for offline testing
+data/processed/               committed outputs (reviews.parquet, monthly_summary.csv)
+.github/workflows/            weekly auto-refresh
+```
+
+## 🚀 Quickstart
+```bash
+python -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+
+python -m src.find_app_ids zepto                     # verify package IDs in config/apps.yaml
+python -m src.scrape_reviews --max 2000              # quick test run
+python -m src.clean_load                             # clean + load into DuckDB
+python -m src.pipeline                               # full run (uses max from config)
+```
+Query the data:
+```python
+import duckdb
+con = duckdb.connect("data/warroom.duckdb")
+con.sql("SELECT * FROM monthly_summary WHERE app = 'zepto'").df()
+```
+
+## 🧹 Data notes
+| Item | Handling |
+|---|---|
+| Swiggy app mixes food + Instamart | Keyword filter keeps only grocery/Instamart reviews |
+| Hinglish & Devanagari reviews | Tagged in `script` column for multilingual NLP later |
+| Privacy | Usernames are SHA-256 hashed; no raw names stored |
+| Duplicates across runs | Upsert on `review_id` |
+| Selection bias | Unhappy users review more → compare apps **relative** to each other, not absolute satisfaction |
+
+## 🗺️ Roadmap
+- [x] **Phase 1–2:** Scraper, cleaning, DuckDB warehouse, weekly automation
+- [ ] **Phase 3:** Aspect-based sentiment (zero-shot LLM vs fine-tuned BERT, compared)
+- [ ] **Phase 4:** Topic discovery (BERTopic) for emerging complaints
+- [ ] **Phase 5:** KPIs: aspect sentiment trends, complaint share, event-linked spikes
+- [ ] **Phase 6:** Streamlit dashboard (public link)
+- [ ] **Phase 7:** Google Trends demand signal
+- [ ] **Phase 8:** Strategy memo with recommendations for each player and a new entrant
+
+## ⚖️ Disclaimer
+Independent student project for educational and research purposes, not affiliated with any company named. Only publicly available reviews are analyzed, in aggregate.

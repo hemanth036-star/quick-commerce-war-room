@@ -1,0 +1,18 @@
+apps:
+  blinkit:
+    package: com.grofers.customerapp
+    display_name: Blinkit
+  zepto:
+    package: com.zeptoconsumerapp
+    display_name: Zepto
+  instamart:
+    package: in.swiggy.android.instamart   # standalone Instamart app (launched Jan 2025)
+    display_name: Swiggy Instamart
+
+scrape:
+  lang: en
+  country: in
+  max_reviews_per_app: 15000
+  batch_size: 200
+  since: "2026-09-01"
+  sleep_seconds: 1.0

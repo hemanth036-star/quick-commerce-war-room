@@ -1,0 +1,29 @@
+name: Weekly review refresh
+
+on:
+  schedule:
+    - cron: "30 2 * * 1"   # every Monday 08:00 IST
+  workflow_dispatch:        # manual "Run workflow" button
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Scrape new reviews, clean, load, export
+        run: python -m src.pipeline
+      - name: Commit updated data
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/processed/
+          git diff --cached --quiet || git commit -m "data: weekly review refresh $(date +%F)"
+          git push

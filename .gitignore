@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+.env
+
+# raw snapshots + local DB are rebuilt; only data/processed/ is committed
+data/raw/
+data/*.duckdb
+data/*.duckdb.wal
