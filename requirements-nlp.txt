@@ -1,0 +1,6 @@
+# Phase 3 NLP (local only; not needed by the weekly GitHub Actions scraper)
+-r requirements.txt
+torch>=2.2
+transformers>=4.40
+sentencepiece>=0.2
+protobuf>=4.25

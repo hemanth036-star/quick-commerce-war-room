@@ -60,6 +60,11 @@ python -m src.find_app_ids zepto                     # verify package IDs in con
 python -m src.scrape_reviews --max 2000              # quick test run
 python -m src.clean_load                             # clean + load into DuckDB
 python -m src.pipeline                               # full run (uses max from config)
+
+# Phase 3 – aspect-based sentiment (local)
+pip install -r requirements-nlp.txt
+python -m src.analyze_aspects --limit 2000           # quick test
+python -m src.analyze_aspects                        # all reviews
 ```
 Query the data:
 ```python
@@ -79,7 +84,8 @@ con.sql("SELECT * FROM monthly_summary WHERE app = 'zepto'").df()
 
 ## 🗺️ Roadmap
 - [x] **Phase 1–2:** Scraper, cleaning, DuckDB warehouse, weekly automation
-- [ ] **Phase 3:** Aspect-based sentiment (zero-shot LLM vs fine-tuned BERT, compared)
+- [x] **Phase 3:** Clause-level aspect tagging + multilingual XLM-RoBERTa sentiment (vs star-rating baseline)
+- [ ] **Phase 3b:** Hand-labelled gold set → evaluate lexicon vs supervised model (F1)
 - [ ] **Phase 4:** Topic discovery (BERTopic) for emerging complaints
 - [ ] **Phase 5:** KPIs: aspect sentiment trends, complaint share, event-linked spikes
 - [ ] **Phase 6:** Streamlit dashboard (public link)
