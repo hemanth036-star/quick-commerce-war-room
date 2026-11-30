@@ -4,16 +4,27 @@
 > **Business question:** *Which quick-commerce app is winning customer satisfaction, why are customers unhappy, and where is the gap a competitor could exploit?*
 
 <!-- After Phase 6, put the live dashboard link + a screenshot here -->
-**🔗 Live dashboard:** _coming soon_  |  **📄 Strategy memo:** _coming soon_
+**🔗 Live dashboard:** https://quick-commerce-war-room.streamlit.app/  |  **📄 Strategy memo:** _coming soon_
 
 ---
 
 ## 💡 Key insights
-_(Filled in after analysis. Lead with numbers, e.g. "Refund complaints make up X% of Zepto's negative reviews vs Y% for Blinkit.")_
+_145,305 Google Play reviews (Sep–Nov 2026) → 198K clause-level aspect mentions, scored with multilingual XLM-RoBERTa._
 
-1. …
-2. …
-3. …
+| Aspect (net sentiment, −1 to +1) | Blinkit | Instamart | Zepto |
+|---|---|---|---|
+| App experience | **+0.38** | +0.22 | −0.13 |
+| Delivery | **+0.08** | −0.01 | −0.21 |
+| Pricing & fees | **−0.30** 🔻 | −0.07 | −0.18 |
+| Product quality | −0.29 | −0.33 | **−0.50** 🔻 |
+| Refunds | −0.53 | −0.59 | −0.60 |
+| Customer support | −0.48 | −0.54 | **−0.65** 🔻 |
+
+1. **Speed is no longer a differentiator.** Delivery is the most-discussed aspect for every app, yet its sentiment is near zero or negative: customers only mention it when it fails.
+2. **The competition has moved to post-order trust.** Refunds and support are the most negative aspects for all three players.
+3. **Blinkit leads on experience but is most exposed on price and fees** (most negative pricing sentiment, −0.30).
+4. **Zepto trails on almost every aspect; support is a quarter (25%) of its complaints.** Fixing resolution speed is likely its highest-ROI move.
+5. **Gap for a new entrant:** transparent pricing plus instant, no-questions refunds, which no incumbent does well today.
 
 ---
 
