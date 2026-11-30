@@ -47,6 +47,12 @@ src/clean_load.py             cleaning, Hinglish/Devanagari detection, DuckDB up
 src/pipeline.py               scrape → clean → load in one command
 src/find_app_ids.py           look up Play Store package IDs
 src/make_sample.py            synthetic data for offline testing
+src/aspects.py                clause splitting + aspect lexicon (English + Hinglish)
+src/sentiment.py              XLM-RoBERTa / star-rating sentiment backends
+src/analyze_aspects.py        Phase 3 runner → review_aspects table + summary views
+src/export_dashboard.py       small files for the dashboard (weekly trends, evidence, KPIs)
+app/streamlit_app.py          dashboard
+app/insights.md               strategy memo shown in the dashboard
 data/processed/               committed outputs (reviews.parquet, monthly_summary.csv)
 .github/workflows/            weekly auto-refresh
 ```
@@ -65,6 +71,11 @@ python -m src.pipeline                               # full run (uses max from c
 pip install -r requirements-nlp.txt
 python -m src.analyze_aspects --limit 2000           # quick test
 python -m src.analyze_aspects                        # all reviews
+
+# Dashboard
+python -m src.export_dashboard
+pip install -r app/requirements.txt
+streamlit run app/streamlit_app.py
 ```
 Query the data:
 ```python
@@ -87,8 +98,7 @@ con.sql("SELECT * FROM monthly_summary WHERE app = 'zepto'").df()
 - [x] **Phase 3:** Clause-level aspect tagging + multilingual XLM-RoBERTa sentiment (vs star-rating baseline)
 - [ ] **Phase 3b:** Hand-labelled gold set → evaluate lexicon vs supervised model (F1)
 - [ ] **Phase 4:** Topic discovery (BERTopic) for emerging complaints
-- [ ] **Phase 5:** KPIs: aspect sentiment trends, complaint share, event-linked spikes
-- [ ] **Phase 6:** Streamlit dashboard (public link)
+- [x] **Phase 5–6:** KPIs + Streamlit dashboard: aspect heatmap, complaint mix, weekly trends, evidence explorer, auto-generated strategy readout
 - [ ] **Phase 7:** Google Trends demand signal
 - [ ] **Phase 8:** Strategy memo with recommendations for each player and a new entrant
 
